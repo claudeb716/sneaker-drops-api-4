@@ -2,6 +2,7 @@ package com.pluralsight.sneakerdrops.controllers;
 
 import com.pluralsight.sneakerdrops.models.Sneaker;
 import com.pluralsight.sneakerdrops.service.SneakerService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -55,7 +56,7 @@ public class SneakerController {
     }
 
     @PutMapping("/{id}")
-    public Sneaker update(@PathVariable long id, @RequestBody Sneaker sneaker) {
+    public Sneaker update(@Valid @PathVariable long id, @RequestBody Sneaker sneaker) {
         Sneaker saved = sneakerService.updateSneaker(id, sneaker);
         if (saved == null){
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No Sneaker with id" + id);
@@ -64,7 +65,7 @@ public class SneakerController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable long id) {
+    public ResponseEntity<Void> delete(@Valid @PathVariable long id) {
         if (sneakerService.byId(id) == null){
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No Sneaker with id" + id);
         }
