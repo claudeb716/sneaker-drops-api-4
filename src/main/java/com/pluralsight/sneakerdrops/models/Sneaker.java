@@ -1,6 +1,10 @@
 package com.pluralsight.sneakerdrops.models;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 public class Sneaker {
@@ -8,9 +12,12 @@ public class Sneaker {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
+    @NotBlank(message = "Model is required")
     private String model;
+    @DecimalMin("40.00")
+    @DecimalMax("100.00")
     private double price;
+    @Min(1900)
     private int releaseYear;
 
     @ManyToOne(optional = false)
